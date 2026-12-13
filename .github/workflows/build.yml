@@ -4,19 +4,19 @@ on:
   workflow_dispatch:   
       inputs:
           gauguin:
-           description: "构建gauguin内核 (不会测试) Compile-gauguin-kernel(non test)"
+           description: "Los24 构建gauguin内核 (不会测试) Compile-gauguin-kernel(non test)"
            required: true
            type: boolean
            default: false
          
           t6xmain:
-           description: "构建PYS110内核(SuSFS分支) Compile-pys110-kernel(susfs branch)"
+           description: "ColorOS16 构建PYS110内核(SuSFS分支) Compile-pys110-kernel(susfs branch)"
            required: true
            type: boolean
            default: false
  
           t6x:
-           description: "构建PYS110内核(普通分支) Compile-pys110-kernel(normal branch)"
+           description: "(目前请不要选择)构建PYS110内核(普通分支) (Dont choose now)Compile-pys110-kernel(normal branch)"
            required: true
            type: boolean
            default: false
@@ -72,9 +72,8 @@ jobs:
           fi
           
           if [[ "${{ inputs.t6xmain }}" == "true" ]]; then
-            # git clone https://github.com/liuweien339-sys/android_kernel_oneplus_mt6878.git --depth=1 -b oneplus/mt6878_b_16.0_turbo_6x mt6878       
-            git clone https://github.com/liuweien339-sys/android_kernel_oneplus_mt6878.git --depth=1 -b backport mt6878     
-            git clone https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_mt6878 --depth=1 -b oneplus/mt6878_b_16.0_turbo_6x modules
+              git clone https://github.com/liuweien339-sys/android_kernel_oneplus_mt6878.git --depth=1 -b oneplus/mt6878_b_16.0_turbo_6x mt6878       
+              git clone https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_mt6878 --depth=1 -b oneplus/mt6878_b_16.0_turbo_6x modules
           fi
           
           if [[ "${{ inputs.t6x }}" == "true" ]]; then
