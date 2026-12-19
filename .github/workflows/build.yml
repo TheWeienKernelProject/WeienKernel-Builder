@@ -106,7 +106,7 @@ jobs:
       
       - name: 显示磁盘剩余空间
         run: |
-          df -h /
+          df -h "$WS"/
 
       - name: 设置 SWAP
         uses: pierotofy/set-swap-space@master
@@ -180,13 +180,12 @@ jobs:
 
           if [[ "$TARGET" != "gauguin" ]]; then
               modules_url="https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_mt6878"
-            fi
+          fi
             clone "$modules_url" modules oneplus/mt6878_b_16.0_turbo_6x --filter=blob:none --sparse
             git -C modules sparse-checkout set vendor kernel
 
             cp -r modules/vendor "$WS"/
             cp -r modules/kernel "$WS"/
-          fi
 
       - name: 打补丁 (gauguin)
         if: env.TARGET == 'gauguin'
