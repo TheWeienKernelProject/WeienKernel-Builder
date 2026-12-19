@@ -100,9 +100,6 @@ jobs:
             echo "- 触发者：@${GITHUB_ACTOR}，提交：\`${GITHUB_SHA}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # 【优化】先腾磁盘再开 swap：ubuntu-latest 只有约 14G 可用盘，
-      # 直接要 16G swap 是建不出来的（还会把磁盘吃光）。
-      # 【优化】不再依赖 pierotofy/set-swap-space@master 这种跟着 master 走的第三方 action
       - name: 清理磁盘空间
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
@@ -111,13 +108,10 @@ jobs:
         run: |
           df -h /
 
-      - name: 启用 Swap
-        run: |
-          sudo fallocate -l 6G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=6144 status=none
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile >/dev/null
-          sudo swapon /swapfile
-          free -h
+      - name: 设置 SWAP
+        uses: pierotofy/set-swap-space@master
+        with:
+          swap-size-gb: 16
 
       - name: 安装构建依赖
         run: |
